@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">正在加载下一章...</div>
+    </div>
+
+    <div class="game-container">
+        <div class="chapter-header">
+            <div class="chapter-number">序章</div>
+            <h1 class="chapter-title">回望传奇</h1>
+            <div class="chapter-time">2024年 · SpaceX星舰基地 · 德克萨斯</div>
+        </div>
+
+        <div class="scene-card">
+            <img src="images/starman.jpg" alt="星舰" class="scene-image">
+            
+            <div class="dialogue">
+                <div class="narrator">
+                    你站在SpaceX星舰基地的巨大窗户前，凝视着正在组装的星舰。这艘巨大的火箭将承载人类的火星梦想。
+                </div>
+
+                <p>53岁的你，已经是这个星球上最具传奇色彩的企业家。</p>
+
+                <p>从南非的少年，到硅谷的连续创业者，再到改变世界的科技巨头——你的人生充满了疯狂的赌注和不可思议的成功。</p>
+
+                <p><strong style="color: #00a8e8;">Zip2</strong>，你的第一桶金，3亿美元的退出。</p>
+
+                <p><strong style="color: #00a8e8;">PayPal</strong>，改变了在线支付，15亿美元被eBay收购。</p>
+
+                <p><strong style="color: #00a8e8;">SpaceX</strong>，私人公司第一次将人类送入太空，可重复使用火箭改写了航天史。</p>
+
+                <p><strong style="color: #e82127;">Tesla</strong>，电动车革命的领导者，市值曾超过1万亿美元。</p>
+
+                <p><strong style="color: #00a8e8;">X（原Twitter）</strong>，440亿美元的豪赌，你要改造社交媒体的未来。</p>
+
+                <div class="narrator">
+                    但这一切并非一帆风顺。你曾三次濒临破产，被董事会罢免CEO，被媒体嘲笑为"疯子"。2008年圣诞节前夕，Tesla和SpaceX同时面临倒闭，你将最后的钱平分给两家公司...
+                </div>
+
+                <p>你转身，看到墙上挂着的一张老照片——1995年的你，24岁，刚刚被斯坦福大学录取，站在人生的十字路口。</p>
+
+                <p>如果能重来一次，你还会做出同样的选择吗？</p>
+
+                <div class="narrator">
+                    突然，一道耀眼的光芒闪过...
+                </div>
+            </div>
+
+            <div class="choices">
+                <div class="choices-title">你的选择</div>
+                <button class="choice-btn" onclick="startJourney()">
+                    <span class="choice-label">【回到1995年】</span>
+                    重新体验这段传奇之旅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/scroll-top.js"></script>
+    <script>
+        function startJourney() {
+            const game = new GameManager();
+            game.resetGame();
+            LoadingManager.showAndNavigate('chapters/chapter1.html', 800);
+        }
+    </script>
+</body>
+</html>

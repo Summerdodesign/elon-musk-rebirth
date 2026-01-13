@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="chapter-header">第5章</div>
+        <h1 class="chapter-title">2008：生死存亡的圣诞节</h1>
+        <div class="chapter-subtitle">2008年12月·硅谷·37岁</div>
+        
+        <div class="scene-card">
+            <div class="dialogue">
+                <div class="narrator">2008年金融危机，你的两家公司都濒临破产。
+
+SpaceX需要资金继续运营，Tesla也需要紧急融资。
+
+你只有足够的钱救一家公司。这是你人生中最艰难的选择。</div>
+            </div>
+            
+            <div class="choices" id="choice1">
+                <div class="choices-title">你的选择</div>
+                
+                <button class="choice-btn" onclick="makeChoice1('A')">
+                    <span class="choice-label">A. 【救SpaceX】</span>
+                    太空探索是人类的未来！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('B')">
+                    <span class="choice-label">B. 【救Tesla】</span>
+                    电动车更现实，更容易成功！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('C')">
+                    <span class="choice-label">C. 【两家都救】</span>
+                    借钱、找投资，无论如何都要救！
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        function makeChoice1(choice) {
+            const choicesDiv = document.getElementById('choice1');
+            
+            if (choice === 'A') {
+                game.recordChoice(5, 'A', '救SpaceX', {
+                    tech: 3, risk: 4, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 救SpaceX</div>
+                        <div class="result-effect">tech +3 | risk +4 | score +30</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(5, 'B', '救Tesla', {
+                    business: 3, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 救Tesla</div>
+                        <div class="result-effect">business +3 | score +30</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(5, 'C', '两家都救', {
+                    risk: 5, influence: 4, score: 50
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 两家都救</div>
+                        <div class="result-effect">risk +5 | influence +4 | score +50</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showScene2() {
+            const container = document.querySelector('.game-container');
+            container.innerHTML = `
+                <div class="chapter-header">第5章 - 第二幕</div>
+                <h1 class="chapter-title">2008：生死存亡的圣诞节</h1>
+                <div class="chapter-subtitle">2008年12月·硅谷·37岁</div>
+                
+                <div class="scene-card">
+                    <div class="dialogue">
+                        <div class="narrator">圣诞节前夕，NASA宣布与SpaceX签订16亿美元合同，Tesla也获得了紧急融资。
+
+你在最后一刻拯救了两家公司。</div>
+                    </div>
+                    
+                    <div class="choices" id="choice2">
+                        <div class="choices-title">你的选择</div>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('A')">
+                            <span class="choice-label">A. 【加速发展】</span>
+                            趁势而上，快速扩张！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('B')">
+                            <span class="choice-label">B. 【谨慎前行】</span>
+                            先稳定，再发展
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('C')">
+                            <span class="choice-label">C. 【开启新项目】</span>
+                            开始研发SolarCity！
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function makeChoice2(choice) {
+            const choicesDiv = document.getElementById('choice2');
+            
+            if (choice === 'A') {
+                game.recordChoice(5, 'A', '加速发展', {
+                    business: 4, risk: 3, score: 35
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 加速发展</div>
+                        <div class="result-effect">business +4 | risk +3 | score +35</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter6.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(5, 'B', '谨慎前行', {
+                    business: 3, score: 25
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 谨慎前行</div>
+                        <div class="result-effect">business +3 | score +25</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter6.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(5, 'C', '开启新项目', {
+                    tech: 3, risk: 3, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 开启新项目</div>
+                        <div class="result-effect">tech +3 | risk +3 | score +30</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter6.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

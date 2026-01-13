@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="chapter-header">第6章</div>
+        <h1 class="chapter-title">SolarCity的争议收购</h1>
+        <div class="chapter-subtitle">2016年·Tesla总部·45岁</div>
+        
+        <div class="scene-card">
+            <div class="dialogue">
+                <div class="narrator">Tesla已经成功上市，Model S大获成功。
+
+你的表弟经营的SolarCity陷入财务困境。你提议Tesla以26亿美元收购SolarCity。
+
+股东和媒体质疑这是利益输送，因为你是两家公司的最大股东。</div>
+            </div>
+            
+            <div class="choices" id="choice1">
+                <div class="choices-title">你的选择</div>
+                
+                <button class="choice-btn" onclick="makeChoice1('A')">
+                    <span class="choice-label">A. 【坚持收购】</span>
+                    这是能源整合的关键一步！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('B')">
+                    <span class="choice-label">B. 【放弃收购】</span>
+                    避免争议，专注Tesla
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('C')">
+                    <span class="choice-label">C. 【降低价格】</span>
+                    以更低的价格收购，减少争议
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        function makeChoice1(choice) {
+            const choicesDiv = document.getElementById('choice1');
+            
+            if (choice === 'A') {
+                game.recordChoice(6, 'A', '坚持收购', {
+                    business: 4, influence: 3, score: 35
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 坚持收购</div>
+                        <div class="result-effect">business +4 | influence +3 | score +35</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(6, 'B', '放弃收购', {
+                    business: 2, score: 15
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 放弃收购</div>
+                        <div class="result-effect">business +2 | score +15</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(6, 'C', '降低价格', {
+                    business: 3, score: 25
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 降低价格</div>
+                        <div class="result-effect">business +3 | score +25</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showScene2() {
+            const container = document.querySelector('.game-container');
+            container.innerHTML = `
+                <div class="chapter-header">第6章 - 第二幕</div>
+                <h1 class="chapter-title">SolarCity的争议收购</h1>
+                <div class="chapter-subtitle">2016年·Tesla总部·45岁</div>
+                
+                <div class="scene-card">
+                    <div class="dialogue">
+                        <div class="narrator">收购完成后，Tesla成为一家综合能源公司。Solar Roof和Powerwall成为新的增长点。</div>
+                    </div>
+                    
+                    <div class="choices" id="choice2">
+                        <div class="choices-title">你的选择</div>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('A')">
+                            <span class="choice-label">A. 【全力推广】</span>
+                            大规模营销Solar Roof！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('B')">
+                            <span class="choice-label">B. 【专注电动车】</span>
+                            Solar业务慢慢发展，重点还是车
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('C')">
+                            <span class="choice-label">C. 【整合创新】</span>
+                            开发车-房-储能一体化方案
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function makeChoice2(choice) {
+            const choicesDiv = document.getElementById('choice2');
+            
+            if (choice === 'A') {
+                game.recordChoice(6, 'A', '全力推广', {
+                    business: 3, influence: 2, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 全力推广</div>
+                        <div class="result-effect">business +3 | influence +2 | score +30</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter7.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(6, 'B', '专注电动车', {
+                    business: 2, score: 20
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 专注电动车</div>
+                        <div class="result-effect">business +2 | score +20</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter7.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(6, 'C', '整合创新', {
+                    tech: 4, business: 3, score: 40
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 整合创新</div>
+                        <div class="result-effect">tech +4 | business +3 | score +40</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter7.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

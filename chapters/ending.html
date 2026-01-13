@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+    <div class="stats-panel"></div>
+    
+    <div class="game-container">
+        <div class="chapter-header">
+            <div class="chapter-number">尾声</div>
+            <h1 class="chapter-title">回到现实</h1>
+            <div class="chapter-time">2024年 · SpaceX星舰基地 · 德克萨斯</div>
+        </div>
+        
+        <div class="scene-card">
+            <img src="../images/starman.jpg" alt="星舰" class="scene-image">
+            
+            <div class="dialogue" id="ending-content">
+                <div class="narrator">光芒散去，你回到了SpaceX星舰基地。</div>
+                
+                <p>你重新体验了这段传奇之旅。每一个选择，都塑造了今天的你。</p>
+                
+                <p>窗外，星舰正在进行组装。火星，不再是遥不可及的梦想。</p>
+                
+                <div id="result-summary" style="margin: 30px 0; padding: 30px; background: rgba(218, 165, 32, 0.1); border: 2px solid var(--gold); border-radius: 15px;">
+                    <h2 style="color: var(--gold); text-align: center; margin-bottom: 20px;">🏆 你的人生成就</h2>
+                    <div id="stats-display" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;"></div>
+                    <div id="score-display" style="text-align: center; font-size: 1.5rem; color: var(--gold); margin: 20px 0;"></div>
+                    <div id="ending-type" style="text-align: center; font-size: 1.8rem; font-weight: bold; margin: 20px 0;"></div>
+                </div>
+                
+                <div id="ending-message"></div>
+                
+                <div style="margin-top: 40px; padding: 30px; background: rgba(218, 165, 32, 0.05); border-radius: 15px;">
+                    <h3 style="color: var(--gold); text-align: center; margin-bottom: 20px;">🚀 马斯克的七大成功秘诀</h3>
+                    <div style="line-height: 2;">
+                        <p><strong>1. 第一性原理思维：</strong>从物理学基本原理出发，不被传统束缚</p>
+                        <p><strong>2. 极致的风险承受：</strong>三次将全部身家投入创业</p>
+                        <p><strong>3. 长期主义：</strong>不追求短期利润，专注改变人类未来</p>
+                        <p><strong>4. 工程师思维：</strong>深入技术细节，亲自参与产品设计</p>
+                        <p><strong>5. 超人的工作强度：</strong>每周工作100小时，同时管理多家公司</p>
+                        <p><strong>6. 使命驱动：</strong>不是为了钱而工作，而是为了改变世界</p>
+                        <p><strong>7. 快速迭代：</strong>不追求完美，快速试错，快速改进</p>
+                    </div>
+                </div>
+                
+                <div class="narrator" style="margin-top: 30px;">
+                    你举起酒杯，对着台下说：
+                </div>
+                
+                <p style="font-style: italic; color: var(--gold); font-size: 1.1rem; text-align: center; margin: 20px 0;">
+                    "当某件事足够重要时，即使胜算不大，你也应该去做。<br>
+                    失败是一种选择。如果事情没有失败，你就没有足够创新。"
+                    <br><br>
+                    —— 埃隆·马斯克
+                </p>
+                
+                <div class="narrator">
+                    星舰的引擎测试开始了。<br>
+                    火星，在等待着人类的到来。<br>
+                    这不是结束，而是新的开始。
+                </div>
+            </div>
+            
+            <div class="choices" style="margin-top: 40px;">
+                <button class="choice-btn" onclick="window.location.href='../index.html'">
+                    <span class="choice-label">🔄</span>
+                    重新开始游戏
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        // 计算并显示结局
+        const gameData = game.getGameData();
+        const stats = gameData.stats;
+        const totalScore = gameData.score || 0;
+        
+        // 显示属性
+        const statsDisplay = document.getElementById('stats-display');
+        statsDisplay.innerHTML = `
+            <div style="padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <strong>技术能力：</strong> ${stats.tech || 0}
+            </div>
+            <div style="padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <strong>商业嗅觉：</strong> ${stats.business || 0}
+            </div>
+            <div style="padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <strong>风险承受：</strong> ${stats.risk || 0}
+            </div>
+            <div style="padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <strong>影响力：</strong> ${stats.influence || 0}
+            </div>
+        `;
+        
+        // 显示总分
+        document.getElementById('score-display').textContent = `总得分：${totalScore} 分`;
+        
+        // 根据得分显示不同结局
+        const endingType = document.getElementById('ending-type');
+        const endingMessage = document.getElementById('ending-message');
+        
+        if (totalScore >= 150) {
+            endingType.innerHTML = '🏆 传奇企业家';
+            endingType.style.color = '#FFD700';
+            endingMessage.innerHTML = `
+                <div class="narrator">你做出了几乎所有最优选择！</div>
+                <p>SpaceX成功将人类送入太空，可重复使用火箭改写了航天史。Tesla引领了电动车革命，市值超过1万亿美元。X (Twitter)成为真正的数字公共广场。</p>
+                <p>你的名字将被载入史册，与爱迪生、福特、乔布斯并列。</p>
+                <div class="narrator">你改变了世界。</div>
+            `;
+        } else if (totalScore >= 100) {
+            endingType.innerHTML = '✨ 成功商人';
+            endingType.style.color = '#DAA520';
+            endingMessage.innerHTML = `
+                <div class="narrator">你做出了很多明智的选择！</div>
+                <p>你创立了多家成功的公司，改变了行业格局。虽然不是每个决定都完美，但你的成就依然令人瞩目。</p>
+                <p>你的财富和影响力让你成为硅谷的重要人物。</p>
+            `;
+        } else if (totalScore >= 60) {
+            endingType.innerHTML = '🎯 稳健发展';
+            endingType.style.color = '#C0C0C0';
+            endingMessage.innerHTML = `
+                <div class="narrator">你选择了更稳健的道路。</div>
+                <p>虽然没有创造传奇，但你避免了巨大的风险。你的公司稳步发展，你过上了舒适的生活。</p>
+                <p>有时候，稳健也是一种智慧。</p>
+            `;
+        } else {
+            endingType.innerHTML = '📖 平凡人生';
+            endingType.style.color = '#808080';
+            endingMessage.innerHTML = `
+                <div class="narrator">你选择了最安全的道路。</div>
+                <p>你过着平稳的生活，没有太多风险，也没有太多惊喜。</p>
+                <p>或许，你可以尝试重新开始，做出不同的选择？</p>
+            `;
+        }
+        
+        // 更新属性显示
+        updateStatsDisplay();
+    </script>
+</body>
+</html>

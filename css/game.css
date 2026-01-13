@@ -1,0 +1,481 @@
+/* 重生之我是埃隆·马斯克 - 游戏样式 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #0a2540;
+    --secondary-color: #e82127;
+    --accent-color: #00a8e8;
+    --text-color: #ffffff;
+    --bg-dark: #000000;
+    --border-color: #00a8e8;
+}
+
+body {
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    background: #000000;
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.8;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 星空背景效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 60px 70px, white, transparent),
+        radial-gradient(1px 1px at 50px 50px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(2px 2px at 90px 10px, white, transparent);
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    opacity: 0.6;
+    z-index: -1;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+}
+
+/* 进度条 */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 168, 232, 0.2);
+    z-index: 1000;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00a8e8, #e82127);
+    transition: width 0.3s ease;
+}
+
+/* 属性面板（隐藏） */
+.stats-panel {
+    display: none !important;
+}
+
+/* 游戏容器 */
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* 章节标题 */
+.chapter-number {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.chapter-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #00a8e8, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(0, 168, 232, 0.3);
+}
+
+.chapter-time {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #cccccc;
+    margin-bottom: 50px;
+    font-style: italic;
+}
+
+/* 场景卡片 */
+.scene-card {
+    background: rgba(10, 37, 64, 0.6);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 40px rgba(0, 168, 232, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* 图片容器 */
+.scene-image {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    object-fit: cover;
+    margin: 0 auto 30px;
+    border-radius: 10px;
+    display: block;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 5px 20px rgba(0, 168, 232, 0.3);
+}
+
+/* 对话框 */
+.dialogue {
+    margin-bottom: 30px;
+}
+
+.narrator {
+    background: rgba(0, 168, 232, 0.2);
+    border-left: 4px solid var(--accent-color);
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #ffffff;
+    border-radius: 5px;
+}
+
+.dialogue p {
+    margin: 15px 0;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+/* 选择区域 */
+.choices {
+    margin-top: 40px;
+}
+
+.choices-title {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.choice-btn {
+    display: block;
+    width: 100%;
+    padding: 20px 25px;
+    margin: 15px 0;
+    background: rgba(0, 168, 232, 0.1);
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 168, 232, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.choice-btn:hover::before {
+    left: 100%;
+}
+
+.choice-btn:hover {
+    background: rgba(0, 168, 232, 0.3);
+    border-color: var(--accent-color);
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+}
+
+.choice-label {
+    display: block;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+/* 结果提示 */
+.result-hint {
+    background: rgba(0, 168, 232, 0.2);
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    animation: slideIn 0.5s ease;
+}
+
+.result-hint.positive {
+    background: rgba(0, 255, 100, 0.1);
+    border-color: #00ff64;
+}
+
+.result-hint.negative {
+    background: rgba(232, 33, 39, 0.1);
+    border-color: var(--secondary-color);
+}
+
+.result-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.result-effect {
+    font-size: 1rem;
+    color: #cccccc;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 继续按钮 */
+.continue-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #00a8e8, #0077b6);
+    border: none;
+    border-radius: 30px;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 168, 232, 0.3);
+}
+
+.continue-btn:hover {
+    background: linear-gradient(135deg, #0077b6, #00a8e8);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 168, 232, 0.5);
+}
+
+/* 结局页面特殊样式 */
+.ending-container {
+    text-align: center;
+}
+
+.ending-icon {
+    font-size: 5rem;
+    margin-bottom: 30px;
+}
+
+.ending-title {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.ending-subtitle {
+    font-size: 1.3rem;
+    color: #cccccc;
+    margin-bottom: 40px;
+}
+
+.ending-type {
+    font-size: 2.5rem;
+    margin: 30px 0;
+    font-weight: 700;
+}
+
+.ending-message {
+    font-size: 1.2rem;
+    line-height: 2;
+    margin: 30px 0;
+}
+
+.stats-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.secrets-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(0, 168, 232, 0.1);
+    border: 2px solid var(--accent-color);
+    border-radius: 15px;
+}
+
+.secrets-title {
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.secret-item {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(10, 37, 64, 0.5);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 5px;
+}
+
+.secret-item h4 {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.achievements {
+    text-align: left;
+    margin: 40px 0;
+}
+
+.achievement-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: rgba(10, 37, 64, 0.5);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 10px;
+}
+
+.achievement-item strong {
+    color: var(--accent-color);
+}
+
+.restart-btn {
+    display: inline-block;
+    padding: 20px 50px;
+    margin: 20px 10px;
+    background: linear-gradient(135deg, #00a8e8, #0077b6);
+    border: none;
+    border-radius: 15px;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.restart-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 168, 232, 0.6);
+}
+
+/* 加载动画 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0, 168, 232, 0.2);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .chapter-title {
+        font-size: 2rem;
+    }
+    
+    .chapter-time {
+        font-size: 1rem;
+    }
+    
+    .scene-card {
+        padding: 25px;
+    }
+    
+    .choice-btn {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+    
+    .choice-btn:hover {
+        transform: translateX(5px);
+    }
+    
+    .scene-image {
+        height: 200px;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}

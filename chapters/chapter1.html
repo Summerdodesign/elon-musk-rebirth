@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="chapter-header">第一章</div>
+        <h1 class="chapter-title">斯坦福的抉择</h1>
+        <div class="chapter-subtitle">1995年秋·加州帕洛阿尔托·24岁</div>
+        
+        <div class="scene-card">
+            <img src="../images/elon-young.jpg" alt="年轻的埃隆·马斯克" class="scene-image">
+            
+            <div class="dialogue">
+                <div class="narrator">
+                    1995年秋天，加州帕洛阿尔托。你站在斯坦福大学的校园里，手里拿着物理学博士项目的录取通知书。
+                </div>
+                
+                <p>你刚从宾夕法尼亚大学毕业，拿到了经济学和物理学的双学位。父母为你骄傲，导师对你寄予厚望。</p>
+                
+                <p>但是，硅谷的空气中弥漫着一种特殊的气息——互联网革命正在爆发。</p>
+                
+                <p>你的脑海中有一个创业想法：<strong style="color: #00a8e8;">Zip2</strong>，一个在线黄页业务，像电子版的黄页。</p>
+                
+                <div class="quote">
+                    导师走过来，拍了拍你的肩膀："马斯克，你有成为物理学家的潜力。不要被那些商业机会分散注意力。博士学位会为你打开更多的门。"
+                </div>
+                
+                <p>你看着远处的硅谷，那里有Google还没成立，Amazon刚刚起步。</p>
+                
+                <p class="important-text">这是互联网的黄金时期，机会稍纵即逝。</p>
+            </div>
+            
+            <div class="choices" id="choice1">
+                <div class="choices-title">你的选择</div>
+                
+                <button class="choice-btn" onclick="makeChoice1('A')">
+                    <span class="choice-label">A. 【追随梦想】</span>
+                    退学创业，创立Zip2！学位可以等，但时机不能等！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('B')">
+                    <span class="choice-label">B. 【稳妥路线】</span>
+                    先完成博士学位，再考虑创业。稳扎稳打才是王道。
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('C')">
+                    <span class="choice-label">C. 【两全其美】</span>
+                    边读博士边创业，我可以两边兼顾！
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        let currentStep = 1;
+        
+        function makeChoice1(choice) {
+            const choicesDiv = document.getElementById('choice1');
+            
+            if (choice === 'A') {
+                game.recordChoice(1, 'A', '退学创业', {
+                    tech: 2,
+                    business: 3,
+                    risk: 3,
+                    score: 25
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 你选择了追随梦想！</div>
+                        <div class="result-effect">技术能力 +2 | 商业嗅觉 +3 | 风险承受 +3 | 得分 +25</div>
+                        <p style="margin-top: 15px;">你退学了！导师震惊，父母担忧，但你内心无比坚定。</p>
+                        <p>几个月后，你和弟弟Kimbal在一间小公寓里开始了Zip2的开发...</p>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else if (choice === 'B') {
+                game.recordChoice(1, 'B', '完成学位', {
+                    tech: 3,
+                    business: 1,
+                    score: 10
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint">
+                        <div class="result-text">你选择了稳妥的道路</div>
+                        <div class="result-effect">技术能力 +3 | 商业嗅觉 +1 | 得分 +10</div>
+                        <p style="margin-top: 15px;">你开始攻读博士学位。但看着窗外的硅谷，你总觉得错过了什么...</p>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else {
+                game.recordChoice(1, 'C', '两边兼顾', {
+                    tech: 1,
+                    business: 1,
+                    score: 5
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint negative">
+                        <div class="result-text">⚠️ 精力分散</div>
+                        <div class="result-effect">技术能力 +1 | 商业嗅觉 +1 | 得分 +5</div>
+                        <p style="margin-top: 15px;">你试图两边兼顾，但很快发现精力不够。论文进度缓慢，创业项目也停滞不前...</p>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showScene2() {
+            const container = document.querySelector('.game-container');
+            container.innerHTML = `
+                <div class="chapter-header">第一章 - 第二幕</div>
+                <h1 class="chapter-title">说服弟弟</h1>
+                <div class="chapter-subtitle">1995年冬·加州·小公寓</div>
+                
+                <div class="scene-card">
+                    <div class="dialogue">
+                        <div class="narrator">
+                            你需要说服弟弟Kimbal加入你的创业团队。他有一份稳定的工作，对你的想法持怀疑态度。
+                        </div>
+                        
+                        <p><strong style="color: #00a8e8;">"哥，你确定要做这个吗？在线黄页？这能赚钱吗？"</strong></p>
+                        
+                        <p>你需要说服他...</p>
+                    </div>
+                    
+                    <div class="choices" id="choice2">
+                        <div class="choices-title">你如何说服弟弟？</div>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('A')">
+                            <span class="choice-label">A. 【画大饼】</span>
+                            描绘未来愿景，承诺巨大回报！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('B')">
+                            <span class="choice-label">B. 【理性分析】</span>
+                            展示市场数据和商业计划
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('C')">
+                            <span class="choice-label">C. 【情感牌】</span>
+                            强调兄弟情谊，共同冒险
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function makeChoice2(choice) {
+            const choicesDiv = document.getElementById('choice2');
+            
+            if (choice === 'A') {
+                game.recordChoice(1, 'A', '画大饼', {
+                    business: 2,
+                    influence: 1,
+                    score: 12
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 愿景打动了Kimbal</div>
+                        <div class="result-effect">商业嗅觉 +2 | 影响力 +1 | 得分 +12</div>
+                        <p style="margin-top: 15px;">"好吧，我相信你！让我们一起改变世界！"</p>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter2.html', 800);">继续前往第二章 →</button>
+                    </div>
+                `;
+            } else if (choice === 'B') {
+                game.recordChoice(1, 'B', '理性分析', {
+                    business: 3,
+                    score: 15
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 数据说服了Kimbal</div>
+                        <div class="result-effect">商业嗅觉 +3 | 得分 +15</div>
+                        <p style="margin-top: 15px;">"你的分析很有道理，我加入！"</p>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter2.html', 800);">继续前往第二章 →</button>
+                    </div>
+                `;
+            } else {
+                game.recordChoice(1, 'C', '情感牌', {
+                    influence: 3,
+                    score: 18
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 兄弟情谊打动了Kimbal</div>
+                        <div class="result-effect">影响力 +3 | 得分 +18</div>
+                        <p style="margin-top: 15px;">"我们是兄弟，我当然支持你！"</p>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter2.html', 800);">继续前往第二章 →</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

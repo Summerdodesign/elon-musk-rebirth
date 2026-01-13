@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="chapter-header">第4章</div>
+        <h1 class="chapter-title">SpaceX的疯狂赌注</h1>
+        <div class="chapter-subtitle">2002-2008年·SpaceX总部·31-37岁</div>
+        
+        <div class="scene-card">
+            <div class="dialogue">
+                <div class="narrator">你创立了SpaceX，目标是降低太空运输成本，最终实现火星殖民。
+
+但前三次发射全部失败。你已经投入了1亿美元，只剩下最后一次机会。
+
+如果第四次失败，SpaceX就会破产。</div>
+            </div>
+            
+            <div class="choices" id="choice1">
+                <div class="choices-title">你的选择</div>
+                
+                <button class="choice-btn" onclick="makeChoice1('A')">
+                    <span class="choice-label">A. 【坚持第四次发射】</span>
+                    全力以赴，这是最后的机会！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('B')">
+                    <span class="choice-label">B. 【寻求投资】</span>
+                    找投资人，分担风险
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('C')">
+                    <span class="choice-label">C. 【放弃SpaceX】</span>
+                    止损，专注Tesla
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        function makeChoice1(choice) {
+            const choicesDiv = document.getElementById('choice1');
+            
+            if (choice === 'A') {
+                game.recordChoice(4, 'A', '坚持第四次发射', {
+                    risk: 5, tech: 4, score: 50
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 坚持第四次发射</div>
+                        <div class="result-effect">risk +5 | tech +4 | score +50</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(4, 'B', '寻求投资', {
+                    business: 3, score: 25
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 寻求投资</div>
+                        <div class="result-effect">business +3 | score +25</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(4, 'C', '放弃SpaceX', {
+                    risk: -3, score: 10
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 放弃SpaceX</div>
+                        <div class="result-effect">risk -3 | score +10</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showScene2() {
+            const container = document.querySelector('.game-container');
+            container.innerHTML = `
+                <div class="chapter-header">第4章 - 第二幕</div>
+                <h1 class="chapter-title">SpaceX的疯狂赌注</h1>
+                <div class="chapter-subtitle">2002-2008年·SpaceX总部·31-37岁</div>
+                
+                <div class="scene-card">
+                    <div class="dialogue">
+                        <div class="narrator">2008年9月28日，Falcon 1第四次发射成功！SpaceX成为第一家将液体燃料火箭送入轨道的私营公司。
+
+NASA随后与你签订了16亿美元的合同。</div>
+                    </div>
+                    
+                    <div class="choices" id="choice2">
+                        <div class="choices-title">你的选择</div>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('A')">
+                            <span class="choice-label">A. 【继续冒险】</span>
+                            开发更大的Falcon 9！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('B')">
+                            <span class="choice-label">B. 【稳健发展】</span>
+                            先完成NASA合同，稳扎稳打
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('C')">
+                            <span class="choice-label">C. 【火星计划】</span>
+                            立即开始火星飞船的研发！
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function makeChoice2(choice) {
+            const choicesDiv = document.getElementById('choice2');
+            
+            if (choice === 'A') {
+                game.recordChoice(4, 'A', '继续冒险', {
+                    tech: 3, risk: 3, score: 35
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 继续冒险</div>
+                        <div class="result-effect">tech +3 | risk +3 | score +35</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter5.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(4, 'B', '稳健发展', {
+                    business: 3, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 稳健发展</div>
+                        <div class="result-effect">business +3 | score +30</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter5.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(4, 'C', '火星计划', {
+                    tech: 5, risk: 5, score: 45
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 火星计划</div>
+                        <div class="result-effect">tech +5 | risk +5 | score +45</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter5.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

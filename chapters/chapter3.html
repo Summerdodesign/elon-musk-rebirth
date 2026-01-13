@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之我是埃隆·马斯克</title>
+    <link rel="stylesheet" href="../css/game.css">
+    <script src="../js/scroll-top.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="chapter-header">第3章</div>
+        <h1 class="chapter-title">PayPal的权力斗争</h1>
+        <div class="chapter-subtitle">2000年·硅谷·29岁</div>
+        
+        <div class="scene-card">
+            <div class="dialogue">
+                <div class="narrator">X.com和Confinity合并后，公司改名为PayPal。但董事会对你的领导风格有意见。
+
+你在度蜜月时，董事会投票罢免了你的CEO职位，Peter Thiel接任。
+
+你震惊、愤怒，但仍然是最大股东。</div>
+            </div>
+            
+            <div class="choices" id="choice1">
+                <div class="choices-title">你的选择</div>
+                
+                <button class="choice-btn" onclick="makeChoice1('A')">
+                    <span class="choice-label">A. 【愤怒离开】</span>
+                    我不能接受这种背叛！卖掉股份离开！
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('B')">
+                    <span class="choice-label">B. 【接受现实】</span>
+                    保留股份，等待IPO
+                </button>
+                
+                <button class="choice-btn" onclick="makeChoice1('C')">
+                    <span class="choice-label">C. 【争取复位】</span>
+                    发动股东，争取重新当CEO
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/loading.js"></script>
+    <script src="../js/game.js"></script>
+    <script>
+        function makeChoice1(choice) {
+            const choicesDiv = document.getElementById('choice1');
+            
+            if (choice === 'A') {
+                game.recordChoice(3, 'A', '愤怒离开', {
+                    risk: -2, score: 5
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 愤怒离开</div>
+                        <div class="result-effect">risk -2 | score +5</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(3, 'B', '接受现实', {
+                    business: 4, score: 25
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 接受现实</div>
+                        <div class="result-effect">business +4 | score +25</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(3, 'C', '争取复位', {
+                    influence: 2, score: 12
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 争取复位</div>
+                        <div class="result-effect">influence +2 | score +12</div>
+                        <button class="continue-btn" onclick="showScene2()">继续 →</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showScene2() {
+            const container = document.querySelector('.game-container');
+            container.innerHTML = `
+                <div class="chapter-header">第3章 - 第二幕</div>
+                <h1 class="chapter-title">PayPal的权力斗争</h1>
+                <div class="chapter-subtitle">2000年·硅谷·29岁</div>
+                
+                <div class="scene-card">
+                    <div class="dialogue">
+                        <div class="narrator">2002年，eBay以15亿美元收购PayPal。你获得了1.8亿美元。
+
+现在你有足够的资金去追求真正的梦想了。</div>
+                    </div>
+                    
+                    <div class="choices" id="choice2">
+                        <div class="choices-title">你的选择</div>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('A')">
+                            <span class="choice-label">A. 【投资SpaceX】</span>
+                            去火星！这是人类的未来！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('B')">
+                            <span class="choice-label">B. 【投资Tesla】</span>
+                            电动车将改变世界！
+                        </button>
+                        
+                        <button class="choice-btn" onclick="makeChoice2('C')">
+                            <span class="choice-label">C. 【两个都投】</span>
+                            为什么不能同时做？
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function makeChoice2(choice) {
+            const choicesDiv = document.getElementById('choice2');
+            
+            if (choice === 'A') {
+                game.recordChoice(3, 'A', '投资SpaceX', {
+                    tech: 3, risk: 4, score: 35
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 投资SpaceX</div>
+                        <div class="result-effect">tech +3 | risk +4 | score +35</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter4.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'B') {
+                game.recordChoice(3, 'B', '投资Tesla', {
+                    tech: 2, business: 3, score: 30
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 投资Tesla</div>
+                        <div class="result-effect">tech +2 | business +3 | score +30</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter4.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            } else             if (choice === 'C') {
+                game.recordChoice(3, 'C', '两个都投', {
+                    tech: 4, risk: 5, score: 45
+                });
+                
+                choicesDiv.innerHTML = `
+                    <div class="result-hint positive">
+                        <div class="result-text">✅ 两个都投</div>
+                        <div class="result-effect">tech +4 | risk +5 | score +45</div>
+                        <button class="continue-btn" onclick="LoadingManager.showAndNavigate('chapter4.html', 800);">继续前往下一章 →</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
